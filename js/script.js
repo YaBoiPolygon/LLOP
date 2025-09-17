@@ -177,7 +177,7 @@ window.addEventListener('DOMContentLoaded', () => {
 function initializeIBTracker() {
     const ibSubjects = [
         { name: 'Math AA', level: 'HL', points: 7 },
-        { name: 'Biology', level: 'HL', points: 7 },
+        { name: 'Physics', level: 'HL', points: 7 },
         { name: 'Chemistry', level: 'HL', points: 7 },
         { name: 'English', level: 'SL', points: 7 },
         { name: 'Spanish [Ab Initio]', level: 'SL', points: 7 },
@@ -186,7 +186,7 @@ function initializeIBTracker() {
     
     const assignments = [
         { subject: 'Math AA', name: 'Math IA', points: 2, completed: false },
-        { subject: 'Biology', name: 'Biology IA', points: 2, completed: false },
+        { subject: 'Physics', name: 'Physics IA', points: 2, completed: false },
         { subject: 'Chemistry', name: 'Chemistry IA', points: 2, completed: false },
         { subject: 'English', name: 'English IO', points: 2, completed: false },
         { subject: 'Spanish [Ab Initio]', name: 'Spanish [Ab Initio] IO', points: 2, completed: false },
