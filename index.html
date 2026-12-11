@@ -3,32 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LLOP - ERA Timeline</title>
+    <title>LLOP — Personal Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="main-nav">
+    <!-- Top Navigation -->
+    <header class="main-nav">
         <div class="nav-container">
-            <a href="#" class="logo">LLOP</a>
-            <div class="menu-container">
-                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-navigation">
-                    <span class="menu-text">MENU</span>
-                    <div class="hamburger-lines">
-                        <span class="line line-1"></span>
-                        <span class="line line-2"></span>
-                        <span class="line line-3"></span>
-                    </div>
-                </button>
-            </div>
-            <div class="menu-overlay"></div>
-            <nav class="nav">
-                <!-- Navigation Menu -->
-                <ul class="nav-menu" id="main-navigation" role="navigation" aria-label="Main navigation">
+            <a href="#home" class="logo" data-section="home">
+                <span class="logo-mark">LLOP</span>
+                <span class="logo-tag">CMD</span>
+            </a>
+
+            <button class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-navigation">
+                <span class="menu-text">MENU</span>
+                <span class="hamburger-lines" aria-hidden="true">
+                    <span class="line line-1"></span>
+                    <span class="line line-2"></span>
+                    <span class="line line-3"></span>
+                </span>
+            </button>
+
+            <div class="menu-overlay" aria-hidden="true"></div>
+
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav-menu" id="main-navigation">
                     <li class="nav-item">
                         <a href="#home" class="nav-link active" data-section="home">
-                            <i class="fas fa-home" aria-hidden="true"></i>
+                            <i class="fas fa-terminal" aria-hidden="true"></i>
                             <span>Home</span>
                         </a>
                     </li>
@@ -39,393 +45,201 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#german" class="nav-link" data-section="german">
+                        <a href="#korean" class="nav-link" data-section="korean">
                             <i class="fas fa-language" aria-hidden="true"></i>
-                            <span>German</span>
+                            <span>Korean</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#bank" class="nav-link" data-section="bank">
-                            <i class="fas fa-piggy-bank" aria-hidden="true"></i>
-                            <span>Bank</span>
+                            <i class="fas fa-rocket" aria-hidden="true"></i>
+                            <span>Opportunities</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#business" class="nav-link" data-section="business">
-                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <i class="fas fa-compass" aria-hidden="true"></i>
                             <span>Business</span>
                         </a>
                     </li>
                 </ul>
             </nav>
         </div>
-    </nav>
+    </header>
 
     <!-- Main Content -->
     <main>
-        <!-- Home Section -->
-        <section id="home" class="section active">
-            <div class="timeline-container">
-                <h1>Time MEO Simulation</h1>
-                <div class="timeline">
-                    <div class="timeline-line"></div>
-                    <div class="timeline-milestones">
-                        <!-- July 2025 -->
-                        <div class="milestone" data-date="JUL 2025">
-                            <div class="milestone-content left">
-                                <h3>🔥 July 2025 🔥</h3>
-                                <p><strong>STRONG TEXT</strong></p>
-                                <ul>
-                                    <li>- Chemistry HL topics (stoichiometry, atomic structure, periodicity) and Math AA HL (functions, algebra, Statistis) practice tests.</li>
-                                    <li>- CAS-> Project, Deep reflections, one Learning outcome per week. PreFab cas portfolio in seperate.</li>
-                                    <li>- Extended essay + IA.</li>
-                                </ul>
-                            </div>
-                        </div>
+        <!-- 1. Home Section: Personal Command Center -->
+        <section id="home" class="section active" aria-labelledby="home-heading">
+            <div class="hero-banner glass-panel">
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    <span>DP1 → May 2027 → Seoul</span>
+                </div>
+                <h1 id="home-heading">LLOP — Personal Command Center</h1>
+                <p class="hero-tagline">
+                    Unified dashboard for IB Diploma execution, Korea University TOPIK preparation, active venture pipelines, and live builds.
+                </p>
+            </div>
 
-                        <!-- August 2025 -->
-                        <div class="milestone" data-date="AUG 2025">
-                            <div class="milestone-content right">
-                                <h3>🔥 August 2025 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- September 2025 -->
-                        <div class="milestone" data-date="SEP 2025">
-                            <div class="milestone-content left">
-                                <h3>🔥 September 2025 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- October 2025 -->
-                        <div class="milestone" data-date="OCT 2025">
-                            <div class="milestone-content right">
-                                <h3>🔥 October 2025 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- November 2025 -->
-                        <div class="milestone" data-date="NOV 2025">
-                            <div class="milestone-content left">
-                                <h3>🔥 November 2025 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- December 2025 -->
-                        <div class="milestone" data-date="DEC 2025">
-                            <div class="milestone-content right">
-                                <h3>🔥 December 2025 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- January 2026 -->
-                        <div class="milestone" data-date="JAN 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 January 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- February 2026 -->
-                        <div class="milestone" data-date="FEB 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 February 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- March 2026 -->
-                        <div class="milestone" data-date="MAR 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 March 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- April 2026 -->
-                        <div class="milestone" data-date="APR 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 April 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- May 2026 -->
-                        <div class="milestone" data-date="MAY 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 May 2026 EXAMS 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- June 2026 -->
-                        <div class="milestone" data-date="JUN 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 June 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- July 2026 -->
-                        <div class="milestone" data-date="JUL 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 July 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- August 2026 -->
-                        <div class="milestone" data-date="AUG 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 August 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- September 2026 -->
-                        <div class="milestone" data-date="SEP 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 September 2026 12DP 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- October 2026 -->
-                        <div class="milestone" data-date="OCT 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 October 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- November 2026 -->
-                        <div class="milestone" data-date="NOV 2026">
-                            <div class="milestone-content left">
-                                <h3>🔥 November 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- December 2026 -->
-                        <div class="milestone" data-date="DEC 2026">
-                            <div class="milestone-content right">
-                                <h3>🔥 December 2026 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- January 2027 -->
-                        <div class="milestone" data-date="JAN 2027">
-                            <div class="milestone-content left">
-                                <h3>🔥 January 2027 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- February 2027 -->
-                        <div class="milestone" data-date="FEB 2027">
-                            <div class="milestone-content right">
-                                <h3>🔥 February 2027 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- March 2027 -->
-                        <div class="milestone" data-date="MAR 2027">
-                            <div class="milestone-content left">
-                                <h3>🔥 March 2027 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- April 2027 -->
-                        <div class="milestone" data-date="APR 2027">
-                            <div class="milestone-content right">
-                                <h3>🔥 April 2027 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- May 2027 -->
-                        <div class="milestone" data-date="MAY 2027">
-                            <div class="milestone-content left">
-                                <h3>🔥 May 2027 FINALS 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- June 2027 -->
-                        <div class="milestone" data-date="JUN 2027">
-                            <div class="milestone-content right">
-                                <h3>🔥 June 2027 🔥</h3>
-                                <p><strong>TemporaryTestHeader</strong></p>
-                                <ul>
-                                    <li>Example Text for placeholding purposes.</li>
-                                    <li>Another plalceholding text.</li>
-                                </ul>
-                            </div>
-                        </div>
+            <!-- Live Status Summary Cards -->
+            <div class="command-grid" aria-label="Live section overview">
+                <button type="button" class="command-card glass-panel" data-nav-target="ib-tracker">
+                    <div class="command-card-top">
+                        <span class="command-icon accent-blue"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                        <span class="command-pill">IB Diploma</span>
                     </div>
+                    <div class="command-metric mono" id="home-ib-score">-- / 45</div>
+                    <h2 class="command-title">IB Diploma Forecast</h2>
+                    <p class="command-sub" id="home-ib-breakdown">Subjects --/42 + Core --/3</p>
+                    <span class="command-cta">Open IB Tracker <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+
+                <button type="button" class="command-card glass-panel" data-nav-target="korean">
+                    <div class="command-card-top">
+                        <span class="command-icon accent-cyan"><i class="fas fa-language" aria-hidden="true"></i></span>
+                        <span class="command-pill">고려대학교</span>
+                    </div>
+                    <div class="command-metric mono" id="home-korean-level">TOPIK Lv --</div>
+                    <h2 class="command-title">Korean for Korea University</h2>
+                    <p class="command-sub" id="home-korean-sub">Target: TOPIK II Lv 4+</p>
+                    <span class="command-cta">Open Korean Track <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+
+                <button type="button" class="command-card glass-panel" data-nav-target="bank">
+                    <div class="command-card-top">
+                        <span class="command-icon accent-emerald"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                        <span class="command-pill">Ventures</span>
+                    </div>
+                    <div class="command-metric mono" id="home-ventures-metric">4 Tracks</div>
+                    <h2 class="command-title">Opportunities &amp; Ventures</h2>
+                    <p class="command-sub" id="home-ventures-sub">Balance: €0 · 1 Active Outreach</p>
+                    <span class="command-cta">Open Opportunities <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+
+                <a href="https://yaboipolygon.github.io/Portal/" target="_blank" rel="noopener noreferrer" class="command-card command-card-link glass-panel">
+                    <div class="command-card-top">
+                        <span class="command-icon accent-purple"><i class="fas fa-globe" aria-hidden="true"></i></span>
+                        <span class="command-pill">External Hub</span>
+                    </div>
+                    <div class="command-metric mono">Portal <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+                    <h2 class="command-title">Portal Hub</h2>
+                    <p class="command-sub">All live websites, builds &amp; deployments</p>
+                    <span class="command-cta">Visit yaboipolygon.github.io/Portal <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>
+                </a>
+            </div>
+
+            <!-- 4-Phase Milestone Roadmap -->
+            <div class="roadmap-panel glass-panel">
+                <div class="section-header-row">
+                    <div>
+                        <span class="section-kicker">Execution Trajectory</span>
+                        <h2>4-Phase Milestone Roadmap</h2>
+                    </div>
+                    <span class="mono roadmap-span">2025 — 2027+</span>
+                </div>
+
+                <div class="roadmap-grid">
+                    <article class="roadmap-phase">
+                        <div class="phase-header">
+                            <span class="phase-num mono">01</span>
+                            <span class="phase-badge active">Foundation</span>
+                        </div>
+                        <h3>DP1 &amp; Core Foundations</h3>
+                        <p>Math AA, Physics &amp; Chemistry HL academic rigor alongside CAS portfolio structure and Korean language fundamentals.</p>
+                    </article>
+
+                    <article class="roadmap-phase">
+                        <div class="phase-header">
+                            <span class="phase-num mono">02</span>
+                            <span class="phase-badge next">Execution</span>
+                        </div>
+                        <h3>DP2: IAs, EE &amp; TOPIK Push</h3>
+                        <p>Internal Assessments &amp; Individual Orals, Extended Essay completion, Korea University prep, plus scaling cold outreach &amp; Instagram cadence.</p>
+                    </article>
+
+                    <article class="roadmap-phase">
+                        <div class="phase-header">
+                            <span class="phase-num mono">03</span>
+                            <span class="phase-badge">Peak Finals</span>
+                        </div>
+                        <h3>May 2027 IB Finals</h3>
+                        <p>Full-syllabus past paper execution across HL/SL exams to lock in maximum final IB Diploma points.</p>
+                    </article>
+
+                    <article class="roadmap-phase">
+                        <div class="phase-header">
+                            <span class="phase-num mono">04</span>
+                            <span class="phase-badge">Launch</span>
+                        </div>
+                        <h3>Korea University &amp; Ventures</h3>
+                        <p>Transition to Seoul for university while launching COR cocoa products and scaling independent digital ventures.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- IB Tracker Section -->
-        <section id="ib-tracker" class="section">
-            <h1>IB Tracker</h1>
-            <div class="ib-container">
-                <!-- Points visualization and subject cards will be added by JavaScript -->
+        <!-- 2. IB Tracker Section -->
+        <section id="ib-tracker" class="section" aria-labelledby="ib-heading">
+            <div class="section-intro">
+                <span class="section-kicker">Official IBO Weighting</span>
+                <h1 id="ib-heading">IB Diploma Tracker</h1>
+                <p>Real subject exam/IA weights, raw IA/IO scoring, IB grade boundaries, and official TOK × EE Core points matrix.</p>
+            </div>
+            <div class="ib-container" id="ib-container">
+                <!-- Populated dynamically by js/script.js -->
             </div>
         </section>
 
-        <!-- German Section -->
-        <section id="german" class="section">
-            <h1>German Learning Journey</h1>
-            <div class="german-container">
-                <div class="level-display">
-                    <div class="level-progress">
-                        <div class="level-circle">
-                            <span>B1</span>
-                            <div class="level-progress-bar"></div>
-                        </div>
-                        <div class="level-info">
-                            <h3>Current Level: B1</h3>
-                            <p>Goal: C1 by June 2027</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="requirements">
-                    <h3>Level Requirements</h3>
-                    <div class="level-requirements">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                </div>
-                
-                <div class="learning-methods">
-                    <h3>Learning Methods</h3>
-                    <div class="method-grid">
-                        <!-- Will be populated by JavaScript -->
-                    </div>
-                </div>
+        <!-- 3. Korean for Korea University Section -->
+        <section id="korean" class="section" aria-labelledby="korean-heading">
+            <div class="section-intro">
+                <span class="section-kicker">고려대학교 Admission Prep</span>
+                <h1 id="korean-heading">Korean for Korea University</h1>
+                <p>Structured TOPIK I → TOPIK II progression focused on building fluency, reading speed, and 쓰기 essay precision for Seoul.</p>
+            </div>
+            <div class="korean-container" id="korean-container">
+                <!-- Populated dynamically by js/script.js -->
             </div>
         </section>
 
-        <!-- Bank Section -->
-        <section id="bank" class="section">
-            <h1>Freelance Opportunities</h1>
-            <div class="bank-container">
-                <div class="money-display">
-                    <div class="money-circle">
-                        €0
-                    </div>
-                </div>
-                
-                <div class="opportunities-grid">
-                    <!-- Will be populated by JavaScript -->
-                </div>
+        <!-- 4. Opportunities & Ventures Section -->
+        <section id="bank" class="section" aria-labelledby="bank-heading">
+            <div class="section-intro">
+                <span class="section-kicker">Revenue &amp; Audience</span>
+                <h1 id="bank-heading">Opportunities &amp; Ventures</h1>
+                <p>Track liquid venture earnings and manage active income pipelines from outreach to consumer brands.</p>
+            </div>
+            <div class="bank-container" id="bank-container">
+                <!-- Populated dynamically by js/script.js -->
             </div>
         </section>
 
-        <!-- Business Section -->
-        <section id="business" class="section">
-            <h1>Business Projects</h1>
+        <!-- 5. Business & Portal Section -->
+        <section id="business" class="section" aria-labelledby="business-heading">
+            <div class="section-intro">
+                <span class="section-kicker">Central Directory</span>
+                <h1 id="business-heading">Business &amp; Live Builds</h1>
+                <p>All live projects, client sites, and active web experiments are consolidated in one external hub.</p>
+            </div>
             <div class="business-container">
-                <div class="projects-grid">
-                    <!-- Will be populated by JavaScript -->
+                <div class="portal-showcase glass-panel">
+                    <div class="portal-glow" aria-hidden="true"></div>
+                    <div class="portal-badge">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                        <span>Central Project Hub</span>
+                    </div>
+                    <h2>Polygon Portal</h2>
+                    <p class="portal-description">
+                        Every active website, prototype, client deliverable, and business project is tracked and linked directly inside the Portal—keeping LLOP focused on strategy, academics, and growth.
+                    </p>
+                    <div class="portal-meta">
+                        <span class="mono portal-url">https://yaboipolygon.github.io/Portal/</span>
+                    </div>
+                    <a href="https://yaboipolygon.github.io/Portal/" target="_blank" rel="noopener noreferrer" class="btn-primary portal-btn">
+                        <span>Open Live Portal</span>
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </section>

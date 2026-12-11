@@ -1,1027 +1,1028 @@
-// Debug: Check if script is loaded
-console.log('Script loaded successfully');
+(() => {
+    'use strict';
 
-// DOM Elements
-const menuToggle = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('section[id]');
-const menuOverlay = document.querySelector('.menu-overlay');
-
-// Debug: Log elements
-console.log('Menu Toggle:', menuToggle);
-console.log('Nav Menu:', navMenu);
-console.log('Nav Links:', navLinks);
-
-// Initialize mobile menu state
-function initMobileMenu() {
-    // Set initial ARIA attributes
-    if (menuToggle) {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-controls', 'main-navigation');
-        menuToggle.setAttribute('aria-label', 'Toggle menu');
-    }
-    
-    if (navMenu) {
-        navMenu.setAttribute('aria-hidden', 'true');
-    }
-}
-
-// Toggle mobile menu
-function toggleMenu(e) {
-    if (e) {
-        e.stopPropagation();
-        e.preventDefault();
-    }
-    
-    if (!menuToggle || !navMenu) return;
-    
-    const isExpanded = menuToggle.classList.contains('active');
-    const newState = !isExpanded;
-    
-    // Toggle menu state
-    menuToggle.classList.toggle('active', newState);
-    navMenu.classList.toggle('active', newState);
-    document.body.classList.toggle('menu-open', newState);
-    
-    // Toggle overlay
-    if (menuOverlay) {
-        menuOverlay.style.display = newState ? 'block' : 'none';
-    }
-    
-    // Update ARIA attributes
-    menuToggle.setAttribute('aria-expanded', newState);
-    navMenu.setAttribute('aria-hidden', !newState);
-    
-    // Handle body scroll
-    document.body.style.overflow = newState ? 'hidden' : '';
-    document.documentElement.style.overflow = newState ? 'hidden' : '';
-}
-
-// Close mobile menu
-function closeMenu(e) {
-    if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-    }
-    
-    // Close menu
-    menuToggle.classList.remove('active');
-    navMenu.classList.remove('active');
-    document.body.classList.remove('menu-open');
-    
-    // Hide overlay
-    if (menuOverlay) {
-        menuOverlay.style.display = 'none';
-    }
-    
-    // Reset ARIA attributes
-    menuToggle.setAttribute('aria-expanded', 'false');
-    navMenu.setAttribute('aria-hidden', 'true');
-    
-    // Reset body scroll
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
-}
-
-// Initialize mobile menu
-if (menuToggle) {
-    // Set initial state
-    document.addEventListener('DOMContentLoaded', () => {
-        closeMenu();
-        initMobileMenu();
-    });
-    
-    // Toggle menu on hamburger click
-    menuToggle.addEventListener('click', toggleMenu);
-    
-    // Close menu when clicking on a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            closeMenu();
-        });
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (navMenu.classList.contains('active') && 
-            !e.target.closest('.nav') && 
-            !e.target.closest('.hamburger')) {
-            closeMenu();
-        }
-    });
-    
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-            closeMenu();
-        }
-    });
-    
-    // Close menu on window resize (for desktop)
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 1024) {
-            closeMenu();
-        }
-    });
-}
-
-// Smooth scrolling for navigation
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-        
-        // Update active link
-        navLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        
-        // Hide all sections
-        sections.forEach(section => section.classList.remove('active'));
-        
-        // Show target section
-        if (targetSection) {
-            targetSection.classList.add('active');
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// Initialize the first section as active
-window.addEventListener('DOMContentLoaded', () => {
-    // Show home section by default
-    document.querySelector('#home').classList.add('active');
-    document.querySelector('.nav-link[href="#home"]')?.classList.add('active');
-    
-    // Initialize IB Tracker
-    initializeIBTracker();
-    
-    // Initialize Spanish [Ab Initio] Learning
-    initializeSpanishLearning();
-    
-    // Initialize Bank Section
-    initializeBankSection();
-    
-    // Initialize Business Section
-    initializeBusinessSection();
-    
-    // Initialize timeline animation
-    initializeTimeline();
-});
-
-// Initialize IB Tracker
-function initializeIBTracker() {
-    const ibSubjects = [
-        { name: 'Math AA', level: 'HL', points: 7 },
-        { name: 'Physics', level: 'HL', points: 7 },
-        { name: 'Chemistry', level: 'HL', points: 7 },
-        { name: 'English', level: 'SL', points: 7 },
-        { name: 'Spanish [Ab Initio]', level: 'SL', points: 7 },
-        { name: 'Geography', level: 'SL', points: 7 },
-    ];
-    
-    const assignments = [
-        { subject: 'Math AA', name: 'Math IA', points: 2, completed: false },
-        { subject: 'Physics', name: 'Physics IA', points: 2, completed: false },
-        { subject: 'Chemistry', name: 'Chemistry IA', points: 2, completed: false },
-        { subject: 'English', name: 'English IO', points: 2, completed: false },
-        { subject: 'Spanish [Ab Initio]', name: 'Spanish [Ab Initio] IO', points: 2, completed: false },
-        { subject: 'Geography', name: 'Geography IA', points: 2, completed: false },
-        { subject: 'Core', name: 'TOK & EE', points: 3, completed: false }
-    ];
-    
-    // Render IB Points Visualization
-    const pointsContainer = document.createElement('div');
-    pointsContainer.className = 'ib-points';
-    pointsContainer.innerHTML = `
-        <h3>IB Points: <span id="ib-total-points">0</span>/45 <span id="ib-points-breakdown" class="points-breakdown"></span></h3>
-        <div class="points-visualization">
-            ${Array(45).fill('<div class="point"></div>').join('')}
-        </div>
-        <div class="points-labels">
-            <span>0</span>
-            <span>45</span>
-        </div>
-        <p class="points-note">Note: 42 points from subjects + 3 points from TOK/EE</p>
-    `;
-    document.querySelector('.ib-container').prepend(pointsContainer);
-    
-    // Create container for all IB content
-    const ibContent = document.createElement('div');
-    ibContent.className = 'ib-content';
-    
-    // Render Subject Cards
-    const subjectsContainer = document.createElement('div');
-    subjectsContainer.className = 'subjects-container';
-    
-    // Render regular subjects
-    ibSubjects.forEach(subject => {
-        const subjectCard = document.createElement('div');
-        subjectCard.className = 'subject-card';
-        subjectCard.innerHTML = `
-            <h4>${subject.name} ${subject.level}</h4>
-            <div class="subject-points">
-                ${Array(7).fill(0).map((_, i) => 
-                    `<span class="point" data-points="${i+1}">${i+1}</span>`
-                ).join('')}
-            </div>
-            <div class="subject-assignments">
-                ${assignments
-                    .filter(a => a.subject === subject.name)
-                    .map(a => `
-                        <div class="assignment" 
-                             data-points="${a.points}">
-                            ${a.name} (${a.points}pt${a.points > 1 ? 's' : ''})
-                        </div>
-                    `).join('')}
-            </div>
-        `;
-        subjectsContainer.appendChild(subjectCard);
-    });
-    
-    // Create Core assignments section (TOK/EE)
-    const coreContainer = document.createElement('div');
-    coreContainer.className = 'core-container';
-    coreContainer.innerHTML = `
-        <h3>Core Requirements</h3>
-        <div class="core-assignments">
-            ${assignments
-                .filter(a => a.subject === 'Core')
-                .map(a => `
-                    <div class="assignment" 
-                         data-points="${a.points}">
-                        ${a.name} (${a.points}pt${a.points > 1 ? 's' : ''})
-                    </div>
-                `).join('')}
-        </div>
-    `;
-    
-    // Add all containers to the IB content
-    ibContent.appendChild(subjectsContainer);
-    ibContent.appendChild(coreContainer);
-    document.querySelector('.ib-container').appendChild(ibContent);
-    
-    // Add event listeners
-    document.querySelectorAll('.subject-points .point').forEach(point => {
-        point.addEventListener('click', function() {
-            const points = parseInt(this.getAttribute('data-points'));
-            const subjectCard = this.closest('.subject-card');
-            const currentPoints = subjectCard.getAttribute('data-points');
-            
-            // Toggle selection - if clicking the same point, deselect it
-            if (currentPoints === this.getAttribute('data-points')) {
-                subjectCard.removeAttribute('data-points');
-                this.classList.remove('selected');
-            } else {
-                subjectCard.setAttribute('data-points', points);
-                // Remove selected class from all points in this subject
-                const allPoints = subjectCard.querySelectorAll('.subject-points .point');
-                allPoints.forEach(p => p.classList.remove('selected'));
-                // Add selected class to clicked point
-                this.classList.add('selected');
-            }
-            updateIBPoints();
-        });
-    });
-    
-    document.querySelectorAll('.subject-assignments .assignment').forEach(assignment => {
-        assignment.addEventListener('click', function() {
-            this.classList.toggle('completed');
-            updateIBPoints();
-        });
-    });
-    
-    document.querySelectorAll('.core-assignments .assignment').forEach(assignment => {
-        assignment.addEventListener('click', function() {
-            this.classList.toggle('completed');
-            updateIBPoints();
-        });
-    });
-    
-    // Initial update
-    updateIBPoints();
-    
-    // Initialize selected points from data attributes
-    document.querySelectorAll('.subject-card').forEach(card => {
-        const points = card.getAttribute('data-points');
-        if (points) {
-            const pointElement = card.querySelector(`.subject-points .point[data-points="${points}"]`);
-            if (pointElement) {
-                pointElement.classList.add('selected');
-            }
-        }
-    });
-}
-
-function updateIBPoints() {
-    let examPoints = 0;      // From final exams (70-80% of 42 = ~30 points)
-    let iaPoints = 0;        // From IAs/IOCs (20-30% of 42 = ~12 points)
-    let subjectCount = 0;
-    
-    // Calculate points from subject grades (final exams)
-    document.querySelectorAll('.subject-card').forEach(card => {
-        const grade = parseInt(card.getAttribute('data-points') || '0');
-        if (!isNaN(grade) && grade > 0) {
-            // Scale the grade (1-7) to exam points (about 70% of subject weight)
-            // Each subject can contribute up to ~5 points from final exams (70% of 7)
-            examPoints += (grade / 7) * 5;
-            subjectCount++;
-        }
-    });
-    
-    // Calculate points from IAs/IOCs (about 30% of subject weight)
-    document.querySelectorAll('.assignment.completed').forEach(assignment => {
-        const points = parseFloat(assignment.getAttribute('data-points') || '0');
-        if (assignment.closest('.subject-assignments')) {
-            // This is a subject IA/IO (worth 2 points each)
-            iaPoints += points;
-        }
-    });
-    
-    // Cap IA/IO points at 30% of 42 = ~12 points
-    iaPoints = Math.min(iaPoints, 12);
-    
-    // Calculate total subject points (exams + IAs, max 42)
-    let subjectTotal = Math.min(examPoints + iaPoints, 42);
-    
-    // Calculate core points (TOK/EE and CAS)
-    let corePoints = 0;
-    document.querySelectorAll('.assignment.completed').forEach(assignment => {
-        if (assignment.closest('.core-assignments')) {
-            const points = parseFloat(assignment.getAttribute('data-points') || '0');
-            // TOK & EE is worth 3 points, CAS is worth 1 point
-            corePoints += points;
-            // Cap core points at 3 (from TOK/EE) + 1 (from CAS) = 4
-            corePoints = Math.min(corePoints, 4);
-        }
-    });
-    
-    // Calculate final total (max 45)
-    const finalTotal = Math.min(Math.round(subjectTotal) + corePoints, 45);
-    
-    // Update display
-    const pointsElement = document.getElementById('ib-total-points');
-    if (pointsElement) {
-        pointsElement.textContent = finalTotal;
-        
-        // Show breakdown in the UI
-        const breakdownElement = document.getElementById('ib-points-breakdown');
-        if (breakdownElement) {
-            const tokEePoints = corePoints >= 3 ? 3 : corePoints; // TOK/EE is worth 3 points
-            const casPoints = corePoints > 3 ? 1 : 0; // CAS is worth 1 point if TOK/EE is completed
-            
-            breakdownElement.innerHTML = `
-                <br>
-                <span class="breakdown-details">
-                    Exams: ${Math.round(examPoints)} | 
-                    IAs/IOs: ${Math.round(iaPoints)}/12 | 
-                    TOK/EE: ${tokEePoints}/3
-                </span>
-            `;
-        }
-    }
-    
-    // Update points visualization
-    document.querySelectorAll('.points-visualization .point').forEach((point, index) => {
-        point.classList.toggle('earned', index < finalTotal);
-    });
-}
-
-// Initialize Spanish [Ab Initio] Learning Section
-function initializeSpanishLearning() {
-    const cefrLevels = [
-        {
-            level: 'A1',
-            title: 'Beginner',
-            description: 'Can understand and use familiar everyday expressions and very basic phrases.'
-        },
-        {
-            level: 'A2',
-            title: 'Elementary',
-            description: 'Can understand sentences and frequently used expressions related to areas of immediate relevance.'
-        },
-        {
-            level: 'B1',
-            title: 'Intermediate',
-            description: 'Can understand the main points of clear standard input on familiar matters regularly encountered in work, school, leisure, etc.'
-        },
-        {
-            level: 'B2',
-            title: 'Upper Intermediate',
-            description: 'Can understand the main ideas of complex text on both concrete and abstract topics.'
-        },
-        {
-            level: 'C1',
-            title: 'Advanced',
-            description: 'Can understand a wide range of demanding, longer texts, and recognize implicit meaning.'
-        },
-        {
-            level: 'C2',
-            title: 'Mastery',
-            description: 'Can understand with ease virtually everything heard or read.'
-        }
-    ];
-    
-    const learningMethods = [
-        {
-            title: 'Daily Practice',
-            icon: 'fa-calendar-day',
-            description: 'Dedicate at least 30 minutes daily to German practice.'
-        },
-        {
-            title: 'Language Apps',
-            icon: 'fa-mobile-alt',
-            description: 'Use apps like Duolingo, Anki, or Memrise for vocabulary building.'
-        },
-        {
-            title: 'Immersion',
-            icon: 'fa-globe-europe',
-            description: 'Watch German movies, listen to German music, and read German books.'
-        },
-        {
-            title: 'Conversation Practice',
-            icon: 'fa-comments',
-            description: 'Practice speaking with native speakers or language exchange partners.'
-        },
-        {
-            title: 'Grammar Study',
-            icon: 'fa-book',
-            description: 'Regularly study and practice German grammar rules.'
-        },
-        {
-            title: 'Writing Practice',
-            icon: 'fa-pen-fancy',
-            description: 'Write daily journal entries or short stories in German.'
-        }
-    ];
-    
-    // Render CEFR Levels
-    const levelRequirements = document.querySelector('.level-requirements');
-    if (levelRequirements) {
-        cefrLevels.forEach(level => {
-            const levelCard = document.createElement('div');
-            levelCard.className = 'requirement-card';
-            levelCard.innerHTML = `
-                <h4>${level.level} - ${level.title}</h4>
-                <p>${level.description}</p>
-            `;
-            levelRequirements.appendChild(levelCard);
-        });
-    }
-    
-    // Render Learning Methods
-    const methodGrid = document.querySelector('.method-grid');
-    if (methodGrid) {
-        learningMethods.forEach(method => {
-            const methodCard = document.createElement('div');
-            methodCard.className = 'method-card';
-            methodCard.innerHTML = `
-                <h4><i class="fas ${method.icon}"></i> ${method.title}</h4>
-                <p>${method.description}</p>
-            `;
-            methodGrid.appendChild(methodCard);
-        });
-    }
-    
-    // Set up level progress
-    updateSpanishProgress();
-}
-
-// Mobile menu toggle
-function initMobileMenu() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const html = document.documentElement;
-    let isMenuOpen = false;
-
-    // Make sure elements exist
-    if (!hamburger || !navMenu) return;
-
-    // Toggle mobile menu with better touch handling
-    function toggleMenu() {
-        isMenuOpen = !isMenuOpen;
-        
-        // Toggle classes
-        hamburger.classList.toggle('active', isMenuOpen);
-        navMenu.classList.toggle('active', isMenuOpen);
-        
-        // Toggle body scroll lock
-        if (isMenuOpen) {
-            html.classList.add('nav-open');
-            document.body.style.overflow = 'hidden';
-            // Prevent background scrolling on iOS
-            document.body.style.position = 'fixed';
-            document.body.style.width = '100%';
-        } else {
-            html.classList.remove('nav-open');
-            document.body.style.overflow = '';
-            document.body.style.position = '';
-            document.body.style.width = '';
-        }
-    }
-
-    // Better touch handling for hamburger button
-    function handleHamburgerClick(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleMenu();
-    }
-
-    // Close menu when clicking outside
-    function handleDocumentClick(e) {
-        if (isMenuOpen && 
-            !e.target.closest('.nav-menu') && 
-            !e.target.closest('.hamburger')) {
-            toggleMenu();
-        }
-    }
-
-    // Close menu when clicking a link
-    function handleLinkClick() {
-        if (window.innerWidth <= 1024) {
-            toggleMenu();
-        }
-    }
-
-    // Handle window resize and orientation changes
-    let resizeTimer;
-    function handleResize() {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            if (window.innerWidth > 1024 && isMenuOpen) {
-                toggleMenu();
-            }
-        }, 250);
-    }
-
-    // Add event listeners with passive where appropriate
-    function addEventListeners() {
-        hamburger.addEventListener('click', handleHamburgerClick, { passive: false });
-        document.addEventListener('click', handleDocumentClick, { passive: false });
-        navLinks.forEach(link => {
-            link.addEventListener('click', handleLinkClick, { passive: true });
-        });
-        window.addEventListener('resize', handleResize, { passive: true });
-        window.addEventListener('orientationchange', handleResize, { passive: true });
-    }
-
-    // Initialize
-    addEventListeners();
-    
-    // Cleanup function to remove event listeners
-    return function cleanup() {
-        hamburger.removeEventListener('click', handleHamburgerClick);
-        document.removeEventListener('click', handleDocumentClick);
-        navLinks.forEach(link => {
-            link.removeEventListener('click', handleLinkClick);
-        });
-        window.removeEventListener('resize', handleResize);
-        window.removeEventListener('orientationchange', handleResize);
+    // =========================================================================
+    // Storage Keys & Default Data
+    // =========================================================================
+    const STORAGE_KEYS = {
+        IB: 'llop_ib_state_v2',
+        KOREAN: 'llop_korean_level_v1',
+        BALANCE: 'llop_bank_balance_v1'
     };
-}
 
-// Show a specific section and hide others
-function showSection(sectionId) {
-    // Hide all sections first
-    document.querySelectorAll('section').forEach(section => {
-        section.classList.remove('active');
-    });
-    
-    // Show the selected section
-    const activeSection = document.getElementById(sectionId);
-    if (activeSection) {
-        activeSection.classList.add('active');
-    }
-    
-    // Update active nav link
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
-    });
-}
-
-// Initialize sections
-function initSections() {
-    // Initialize all sections
-    initializeIBTracker();
-    initializeBankSection();
-    initializeBusinessSection();
-    initializeTimeline();
-    initializeGermanLearning();
-    initMobileMenu();
-    
-    // Show home section by default
-    showSection('home');
-    
-    // Set up navigation
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const sectionId = link.getAttribute('data-section');
-            if (sectionId) {
-                showSection(sectionId);
-                closeMenu();
-            }
-        });
-    });
-}
-
-// Initialize Bank Section
-function initializeBankSection() {
-    const opportunities = [
+    const IB_SUBJECT_CONFIG = [
         {
-            title: 'Roblox Game Development',
-            description: 'Create and sell Roblox games and scripts on Fiverr and Discord.',
-            platforms: ['Fiverr', 'Discord'],
-            estimatedEarnings: '€50-200/job',
-            status: 'Planning'
+            id: 'math-aa',
+            name: 'Math AA',
+            level: 'HL',
+            examLabel: 'Final Exams',
+            examWeight: 0.80,
+            iaLabel: 'Math IA (Exploration)',
+            iaWeight: 0.20,
+            iaMax: 20,
+            defaultExam: 78,
+            defaultIa: 16
         },
         {
-            title: 'Web Development',
-            description: 'Develop simple static websites for small businesses and individuals.',
-            platforms: ['Fiverr', 'Reddit', 'Discord'],
-            estimatedEarnings: '€20-100/job',
-            status: 'Activating..'
+            id: 'physics',
+            name: 'Physics',
+            level: 'HL',
+            examLabel: 'Final Exams',
+            examWeight: 0.80,
+            iaLabel: 'Physics IA (Investigation)',
+            iaWeight: 0.20,
+            iaMax: 24,
+            defaultExam: 76,
+            defaultIa: 19
         },
         {
-            title: 'Language Tutoring',
-            description: 'Teach native languages on platforms like Preply or Cambly.',
-            platforms: ['Preply', 'Cambly'],
-            estimatedEarnings: '€10-30/hour',
-            status: 'Inactive'
+            id: 'chemistry',
+            name: 'Chemistry',
+            level: 'HL',
+            examLabel: 'Final Exams',
+            examWeight: 0.80,
+            iaLabel: 'Chemistry IA (Investigation)',
+            iaWeight: 0.20,
+            iaMax: 24,
+            defaultExam: 75,
+            defaultIa: 19
         },
         {
-            title: 'RV Rental',
-            description: 'Rent out RV for €130/day with minimum 7-day rental.',
-            platforms: ['Local Listings', 'RV Share'],
-            estimatedEarnings: '€700+/Rental',
-            status: 'Inactive'
+            id: 'english',
+            name: 'English',
+            level: 'SL',
+            examLabel: 'External Exams',
+            examWeight: 0.70,
+            iaLabel: 'Individual Oral (IO)',
+            iaWeight: 0.30,
+            iaMax: 40,
+            defaultExam: 74,
+            defaultIa: 30
+        },
+        {
+            id: 'spanish',
+            name: 'Spanish [Ab Initio]',
+            level: 'SL',
+            examLabel: 'External Exams',
+            examWeight: 0.75,
+            iaLabel: 'Individual Oral (IO)',
+            iaWeight: 0.25,
+            iaMax: 30,
+            defaultExam: 78,
+            defaultIa: 24
+        },
+        {
+            id: 'geography',
+            name: 'Geography',
+            level: 'SL',
+            examLabel: 'External Exams',
+            examWeight: 0.75,
+            iaLabel: 'Geography IA (Fieldwork)',
+            iaWeight: 0.25,
+            iaMax: 25,
+            defaultExam: 80,
+            defaultIa: 20
         }
     ];
-    
-    // Render Opportunities
-    const opportunitiesGrid = document.querySelector('.opportunities-grid');
-    if (opportunitiesGrid) {
-        opportunities.forEach(opportunity => {
-            const opportunityCard = document.createElement('div');
-            opportunityCard.className = 'opportunity-card';
-            
-            const platformsHTML = opportunity.platforms.map(platform => 
-                `<span class="platform-tag">${platform}</span>`
-            ).join('');
-            
-            opportunityCard.innerHTML = `
-                <h3>${opportunity.title}</h3>
-                <p>${opportunity.description}</p>
-                <div class="platforms">${platformsHTML}</div>
-                <p class="mt-2"><strong>Estimated:</strong> ${opportunity.estimatedEarnings}</p>
-                <span class="project-status">${opportunity.status}</span>
-            `;
-            
-            opportunitiesGrid.appendChild(opportunityCard);
-        });
-    }
-    
-    // Update money display
-    updateMoneyDisplay();
-}
 
-// Initialize Business Section
-function initializeBusinessSection() {
-    const categories = {
-        cooking: {
-            emoji: '♨',
-            title: 'Cooking',
-            projects: [
-                {
-                    name: 'pro.J- UnfilteredReality',
-                    description: 'A podcast for Information overload and revealing the truth.',
-                    status: 'Active'
-                },
-                {
-                    name: 'IB SideQuestGroups',
-                    description: 'Community groups for IB students in Tartu.',
-                    status: 'Complete'
-                },
-                {
-                    name: 'pro.J- LLop Shop',
-                    description: 'Merchandise line for LLop shop [simple online shop].',
-                    status: 'Idea'
-                },
-                {
-                    name: 'pro.J-Cinimatography [if god; YT]',
-                    description: 'YouTube channel for cinematography content.',
-                    status: 'Planning'
-                }
-            ]
-        },
-        progress: {
-            emoji: '🍯',
-            title: 'In Progress',
-            projects: [
-                {
-                    name: 'IB Personal Tasks [Not a service]',
-                    description: 'complete IB Internal Assessment and Extended Essay.',
-                    status: 'Planning'
-                },
-                {
-                    name: 'pro.J- LLop [Spotify]',
-                    description: 'Music production and distribution on Spotify.',
-                    status: 'Planning'
-                },
-                {
-                    name: 'ib clubideas [game dev club]',
-                    description: 'Game development club for IB students.',
-                    status: 'Planning'
-                }
-            ]
-        },
-        iced: {
-            emoji: '🧊',
-            title: 'Iced',
-            projects: [
-                {
-                    name: 'pro.J Live',
-                    description: 'Live streaming and content creation.',
-                    status: 'Idea'
-                },
-                {
-                    name: 'pro.J [Web] Online RedirectShop',
-                    description: 'E-commerce platform.',
-                    status: 'Idea'
-                },
-                {
-                    name: 'pro.J [Web] personal port',
-                    description: 'Personal portfolio website.',
-                    status: 'Idea'
-                }
-            ]
-        }
+    const CORE_MATRIX = {
+        A: { A: 3, B: 3, C: 2, D: 2, E: 0 },
+        B: { A: 3, B: 2, C: 2, D: 1, E: 0 },
+        C: { A: 2, B: 2, C: 1, D: 0, E: 0 },
+        D: { A: 2, B: 1, C: 0, D: 0, E: 0 },
+        E: { A: 0, B: 0, C: 0, D: 0, E: 0 }
     };
-    
-    // Render Categories
-    const businessContainer = document.querySelector('.business-container');
-    if (!businessContainer) return;
-    
-    // Clear existing content
-    businessContainer.innerHTML = '';
-    
-    // Create and append each category
-    Object.values(categories).forEach(category => {
-        const categorySection = document.createElement('div');
-        categorySection.className = 'category-section';
-        
-        const categoryTitle = document.createElement('h2');
-        categoryTitle.className = 'category-title';
-        categoryTitle.textContent = `${category.emoji} ${category.title}`;
-        
-        const projectsGrid = document.createElement('div');
-        projectsGrid.className = 'projects-grid';
-        
-        // Add projects to the grid
-        category.projects.forEach(project => {
-            const projectCard = document.createElement('div');
-            projectCard.className = 'project-card';
-            projectCard.innerHTML = `
-                <h3>${project.name}</h3>
-                <p>${project.description}</p>
-                <span class="project-status">${project.status}</span>
-            `;
-            projectsGrid.appendChild(projectCard);
-        });
-        
-        categorySection.appendChild(categoryTitle);
-        categorySection.appendChild(projectsGrid);
-        businessContainer.appendChild(categorySection);
-    });
-}
 
-// Initialize Timeline Animation
-function initializeTimeline() {
-    const timeline = document.querySelector('.timeline');
-    if (!timeline) return;
-    
-    const timelineLine = document.querySelector('.timeline-line');
-    const milestones = document.querySelectorAll('.milestone');
-    
-    // Make sure timeline is visible
-    timeline.style.opacity = '1';
-    
-    // Set initial state for timeline line
-    timelineLine.style.position = 'absolute';
-    timelineLine.style.top = '0';
-    timelineLine.style.left = '50%';
-    timelineLine.style.width = '4px';
-    timelineLine.style.backgroundColor = 'var(--primary-color)';
-    timelineLine.style.transform = 'translateX(-50%)';
-    timelineLine.style.transition = 'height 0.5s ease-out';
-    timelineLine.style.height = '0';
-    
-    // Set initial styles for milestones
-    milestones.forEach((milestone) => {
-        const content = milestone.querySelector('.milestone-content');
-        if (content) {
-            content.style.opacity = '1';
-            content.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    const TOPIK_LEVELS = [
+        {
+            level: 1,
+            tier: 'TOPIK I',
+            title: 'Basic Survival & Hangul',
+            targetTag: '',
+            description: 'Master Hangul, batchim pronunciation rules, basic honorifics, and ~800 high-frequency everyday words.'
+        },
+        {
+            level: 2,
+            tier: 'TOPIK I',
+            title: 'Everyday Functional Korean',
+            targetTag: '',
+            description: 'Handle daily errands, campus conversations, and ~1,500–2,000 vocabulary items in simple paragraph structure.'
+        },
+        {
+            level: 3,
+            tier: 'TOPIK II',
+            title: 'Lower Intermediate Bridge',
+            targetTag: '',
+            description: 'Transition from daily speech to structured reading, news comprehension, and introductory TOPIK II writing.'
+        },
+        {
+            level: 4,
+            tier: 'TOPIK II',
+            title: 'Korea University Target',
+            targetTag: 'Target',
+            description: 'Core admission & scholarship benchmark: follow university-level topics, summarize arguments, and write coherent 쓰기 essays.'
+        },
+        {
+            level: 5,
+            tier: 'TOPIK II',
+            title: 'Advanced Academic Fluency',
+            targetTag: '',
+            description: 'Analyze abstract, social, and technical texts smoothly with strong command of formal written Korean.'
+        },
+        {
+            level: 6,
+            tier: 'TOPIK II',
+            title: 'Near-Native Mastery',
+            targetTag: '',
+            description: 'Full academic and professional proficiency for Korea University lectures, research, and Seoul business networking.'
         }
-        milestone.style.opacity = '0';
-        milestone.style.transform = 'translateY(20px)';
-        milestone.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    });
-    
-    // Track which milestones have been animated
-    const animatedMilestones = new Set();
-    let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    let isScrollingDown = true;
-    let rafId = null;
-    
-    // Track the last active milestone to prevent jumping
-    let lastActiveMilestone = null;
-    const SCROLL_THRESHOLD = 50; // Minimum pixels to scroll before updating active milestone
-    let lastScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-    
-    // Function to update timeline
-    function updateTimeline() {
-        if (rafId) {
-            window.cancelAnimationFrame(rafId);
+    ];
+
+    const KOREAN_METHODS = [
+        {
+            title: 'Hangul & Batchim',
+            icon: 'fa-font',
+            description: 'Lock in vowel/consonant accuracy, double consonants, and sound-change assimilation rules early.'
+        },
+        {
+            title: 'TTMIK / Grammar',
+            icon: 'fa-book-open',
+            description: 'Structured Talk To Me In Korean & TOPIK II grammar patterns with daily sentence drills.'
+        },
+        {
+            title: 'Anki TOPIK Vocab Decks',
+            icon: 'fa-layer-group',
+            description: 'Spaced-repetition flashcards sorted by TOPIK I & II frequency bands with audio example cards.'
+        },
+        {
+            title: 'Listening & Media Immersion',
+            icon: 'fa-headphones',
+            description: 'Daily Korean podcasts, YouTube vlogs, and Korea University campus content to build natural speed.'
+        },
+        {
+            title: '쓰기 Essay Practice',
+            icon: 'fa-pen-nib',
+            description: 'Timed drills on TOPIK II questions 51–54 (sentence completion, data graph summary, and 600–700 char essay).'
+        },
+        {
+            title: 'Past TOPIK Mock Papers',
+            icon: 'fa-stopwatch',
+            description: 'Full timed listening, reading, and writing simulations to track score progression toward Level 4+.'
         }
-        
-        rafId = window.requestAnimationFrame(() => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const scrollDelta = Math.abs(scrollTop - lastScrollPosition);
-            isScrollingDown = scrollTop > lastScrollTop;
-            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-            
-            // Only update if scrolled a significant amount
-            if (scrollDelta < SCROLL_THRESHOLD && lastActiveMilestone) {
-                rafId = null;
-                return;
-            }
-            
-            lastScrollPosition = scrollTop;
-            
-            const viewportHeight = window.innerHeight;
-            const timelineRect = timeline.getBoundingClientRect();
-            
-            // Find the most centered milestone in the viewport
-            let activeMilestone = null;
-            let minDistanceToCenter = viewportHeight;
-            
-            milestones.forEach((milestone) => {
-                const rect = milestone.getBoundingClientRect();
-                const milestoneTop = rect.top;
-                const milestoneBottom = rect.bottom;
-                // Use a point lower in the viewport (70% down) to prioritize milestones in the lower half
-                const milestoneActivationPoint = milestoneTop + (milestoneBottom - milestoneTop) * 0.7;
-                const viewportActivationPoint = viewportHeight * 0.7; // 70% down the viewport
-                // Calculate distance to the activation point (lower in the viewport)
-                const distanceToActivation = Math.abs(milestoneActivationPoint - viewportActivationPoint);
-                
-                // Show/hide milestone based on scroll position
-                const isVisible = milestoneTop < viewportHeight * 0.8 && milestoneBottom > viewportHeight * 0.2;
-                const isAboveViewport = milestoneBottom < viewportHeight * 0.2;
-                const isBelowViewport = milestoneTop > viewportHeight * 0.8;
-                
-                // Always update visibility
-                if (isVisible || (isScrollingDown && isAboveViewport)) {
-                    milestone.style.opacity = '1';
-                    milestone.style.transform = 'translateY(0)';
-                    animatedMilestones.add(milestone);
-                    
-                    // Find the milestone closest to the center of the viewport
-                    if (distanceToActivation < minDistanceToCenter) {
-                        minDistanceToCenter = distanceToActivation;
-                        activeMilestone = milestone;
+    ];
+
+    const OPPORTUNITIES = [
+        {
+            title: 'Roblox AI Game Creation',
+            status: 'Planning / Building',
+            statusClass: 'building',
+            description: 'Build Roblox games using AI-assisted workflows, then push growth with TikTok short-form videos and Roblox-native marketing to scale players and Robux/DevEx revenue.',
+            tags: ['AI Workflows', 'Roblox Studio', 'TikTok Growth', 'DevEx']
+        },
+        {
+            title: 'Estonia SMB Web Development',
+            status: 'Active · 30 emails/day automation',
+            statusClass: 'active',
+            description: 'Active outreach business: automated system sending 30 cold emails/day to small businesses in Estonia; reply leads get custom websites built for them and convert into paying clients.',
+            tags: ['Cold Email Automation', '30/day', 'Estonia SMBs', 'Client Websites']
+        },
+        {
+            title: 'Personal Brand Instagram (~220 Followers)',
+            status: 'Active-ish · ~220 followers',
+            statusClass: 'steady',
+            description: 'Long-term marketing channel centered on athleticism, calisthenics, and fun/educational reels. Currently posting ~once every 2 weeks due to exams (resuming steady cadence soon), building an audience ready for future sponsorships and personal product launches.',
+            tags: ['Calisthenics', 'Athleticism', 'Reels', 'Brand Distribution']
+        },
+        {
+            title: 'COR (Pure Non-Alkalized Cocoa)',
+            status: 'Concept / Pipeline',
+            statusClass: 'concept',
+            description: 'Healthy food brand sourcing pure, non-alkalized cocoa from supplier at affordable pricing, with expansion ideas into pellets, bars, and functional snacks—designed to launch directly to the athletic Instagram following.',
+            tags: ['Non-Alkalized Cocoa', 'Supplier Sourcing', 'Functional Snacks', 'D2C Launch']
+        }
+    ];
+
+    // =========================================================================
+    // State Helpers
+    // =========================================================================
+    function createDefaultIBState() {
+        const subjects = {};
+        IB_SUBJECT_CONFIG.forEach(sub => {
+            subjects[sub.id] = {
+                exam: sub.defaultExam,
+                ia: sub.defaultIa
+            };
+        });
+        return {
+            subjects,
+            tok: 'B',
+            ee: 'B',
+            casPassed: true
+        };
+    }
+
+    function loadIBState() {
+        const fallback = createDefaultIBState();
+        try {
+            const raw = localStorage.getItem(STORAGE_KEYS.IB);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            const merged = createDefaultIBState();
+            if (parsed && parsed.subjects) {
+                IB_SUBJECT_CONFIG.forEach(sub => {
+                    const saved = parsed.subjects[sub.id];
+                    if (saved) {
+                        merged.subjects[sub.id] = {
+                            exam: clampNumber(saved.exam, 0, 100, sub.defaultExam),
+                            ia: clampNumber(saved.ia, 0, sub.iaMax, sub.defaultIa)
+                        };
                     }
-                } else if (!isScrollingDown && isBelowViewport) {
-                    milestone.style.opacity = '0';
-                    milestone.style.transform = 'translateY(20px)';
-                }
-            });
-            
-            // Update timeline line height
-            if (activeMilestone) {
-                const rect = activeMilestone.getBoundingClientRect();
-                const lineHeight = rect.top + rect.height / 2 - timelineRect.top;
-                timelineLine.style.height = `${Math.max(0, lineHeight)}px`;
+                });
             }
-            
-            rafId = null;
-        });
+            if (parsed && ['A', 'B', 'C', 'D', 'E'].includes(parsed.tok)) {
+                merged.tok = parsed.tok;
+            }
+            if (parsed && ['A', 'B', 'C', 'D', 'E'].includes(parsed.ee)) {
+                merged.ee = parsed.ee;
+            }
+            if (parsed && typeof parsed.casPassed === 'boolean') {
+                merged.casPassed = parsed.casPassed;
+            }
+            return merged;
+        } catch {
+            return fallback;
+        }
     }
-    
-    // Initial animation for the first few items
-    setTimeout(() => {
-        // Animate the first 2 items on load
-        const initialItems = 2;
-        milestones.forEach((milestone, index) => {
-            if (index < initialItems) {
-                setTimeout(() => {
-                    milestone.style.opacity = '1';
-                    milestone.style.transform = 'translateY(0)';
-                    animatedMilestones.add(milestone);
-                }, 200 * index);
+
+    function saveIBState(state) {
+        try {
+            localStorage.setItem(STORAGE_KEYS.IB, JSON.stringify(state));
+        } catch {
+            // Ignore storage quota errors
+        }
+    }
+
+    function loadKoreanLevel() {
+        try {
+            const val = parseInt(localStorage.getItem(STORAGE_KEYS.KOREAN) || '2', 10);
+            return val >= 1 && val <= 6 ? val : 2;
+        } catch {
+            return 2;
+        }
+    }
+
+    function saveKoreanLevel(level) {
+        try {
+            localStorage.setItem(STORAGE_KEYS.KOREAN, String(level));
+        } catch {
+            // Ignore storage errors
+        }
+    }
+
+    function loadBalance() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEYS.BALANCE);
+            if (raw === null) return 0;
+            const num = parseFloat(raw);
+            return Number.isFinite(num) && num >= 0 ? Math.round(num * 100) / 100 : 0;
+        } catch {
+            return 0;
+        }
+    }
+
+    function saveBalance(amount) {
+        try {
+            localStorage.setItem(STORAGE_KEYS.BALANCE, String(amount));
+        } catch {
+            // Ignore storage errors
+        }
+    }
+
+    function clampNumber(val, min, max, fallback) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return fallback;
+        return Math.min(max, Math.max(min, num));
+    }
+
+    function formatEuro(amount) {
+        const rounded = Math.round(amount * 100) / 100;
+        return Number.isInteger(rounded) ? `€${rounded.toLocaleString('en-US')}` : `€${rounded.toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // IB Calculation Logic
+    // =========================================================================
+    function percentToIBGrade(pct) {
+        if (pct >= 80) return 7;
+        if (pct >= 68) return 6;
+        if (pct >= 56) return 5;
+        if (pct >= 44) return 4;
+        if (pct >= 32) return 3;
+        if (pct >= 20) return 2;
+        return 1;
+    }
+
+    function computeSubjectResult(subConfig, values) {
+        const examPct = clampNumber(values.exam, 0, 100, subConfig.defaultExam);
+        const iaRaw = clampNumber(values.ia, 0, subConfig.iaMax, subConfig.defaultIa);
+        const iaPct = (iaRaw / subConfig.iaMax) * 100;
+
+        const examContribution = examPct * subConfig.examWeight;
+        const iaContribution = iaPct * subConfig.iaWeight;
+        const weightedPct = examContribution + iaContribution;
+        const grade = percentToIBGrade(weightedPct);
+
+        return {
+            examPct,
+            iaRaw,
+            iaPct,
+            examContribution,
+            iaContribution,
+            weightedPct,
+            grade
+        };
+    }
+
+    function computeIBTotals(state) {
+        let subjectsTotal = 0;
+        const subjectResults = {};
+
+        IB_SUBJECT_CONFIG.forEach(sub => {
+            const res = computeSubjectResult(sub, state.subjects[sub.id]);
+            subjectResults[sub.id] = res;
+            subjectsTotal += res.grade;
+        });
+
+        const hasCoreFailGrade = state.tok === 'E' || state.ee === 'E';
+        const corePoints = CORE_MATRIX[state.tok]?.[state.ee] ?? 0;
+        const totalPoints = subjectsTotal + corePoints; // Max 42 + 3 = 45
+
+        return {
+            subjectResults,
+            subjectsTotal,
+            corePoints,
+            totalPoints,
+            hasCoreFailGrade,
+            casPassed: state.casPassed
+        };
+    }
+
+    // =========================================================================
+    // App State
+    // =========================================================================
+    let ibState = loadIBState();
+    let koreanLevel = loadKoreanLevel();
+    let bankBalance = loadBalance();
+
+    // =========================================================================
+    // Navigation & Mobile Drawer
+    // =========================================================================
+    function initNavigation() {
+        const hamburger = document.querySelector('.hamburger');
+        const navDrawer = document.querySelector('.nav');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('main > section[id]');
+
+        function setMenuOpen(open) {
+            if (!hamburger || !navDrawer) return;
+            hamburger.classList.toggle('active', open);
+            navDrawer.classList.toggle('active', open);
+            document.body.classList.toggle('menu-open', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+            if (menuOverlay) {
+                menuOverlay.classList.toggle('active', open);
+                menuOverlay.setAttribute('aria-hidden', String(!open));
+            }
+        }
+
+        function showSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+
+            sections.forEach(sec => sec.classList.toggle('active', sec.id === sectionId));
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
+            });
+
+            setMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        if (hamburger) {
+            hamburger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = navDrawer.classList.contains('active');
+                setMenuOpen(!isOpen);
+            });
+        }
+
+        if (menuOverlay) {
+            menuOverlay.addEventListener('click', () => setMenuOpen(false));
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('data-section');
+                if (sectionId) showSection(sectionId);
+            });
+        });
+
+        const logoLink = document.querySelector('.logo[data-section]');
+        if (logoLink) {
+            logoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection(logoLink.getAttribute('data-section'));
+            });
+        }
+
+        // Home summary card navigation
+        document.querySelectorAll('[data-nav-target]').forEach(card => {
+            card.addEventListener('click', () => {
+                const targetId = card.getAttribute('data-nav-target');
+                if (targetId) showSection(targetId);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navDrawer?.classList.contains('active')) {
+                setMenuOpen(false);
             }
         });
-        
-        // Initial timeline line height
-        if (milestones.length > 0) {
-            const firstMilestone = milestones[0];
-            const lastMilestone = milestones[Math.min(initialItems - 1, milestones.length - 1)];
-            const firstRect = firstMilestone.getBoundingClientRect();
-            const lastRect = lastMilestone.getBoundingClientRect();
-            
-            const lineHeight = lastRect.bottom - firstRect.top;
-            timelineLine.style.transition = 'height 1s ease-out';
-            timelineLine.style.height = `${lineHeight}px`;
-        }
-    }, 300);
-    
-    // Set up scroll listener with debounce
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                updateTimeline();
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }, { passive: true });
-    
-    // Handle window resize
-    window.addEventListener('resize', updateTimeline);
-    
-    // Initial update
-    updateTimeline();
-    
-    // Clean up function
-    return () => {
-        window.removeEventListener('scroll', updateTimeline);
-        window.removeEventListener('resize', updateTimeline);
-        if (rafId) {
-            window.cancelAnimationFrame(rafId);
-        }
-    };
-}
 
-// Update IB Progress
-function updateIBProgress() {
-    const progressBar = document.querySelector('#ib-progress');
-    if (!progressBar) return;
-    
-    // Simulate progress (in a real app, this would come from user data)
-    const progress = 45; // 45% progress
-    progressBar.style.width = `${progress}%`;
-    
-    // Add shimmer effect
-    setTimeout(() => {
-        progressBar.style.transition = 'width 1.5s ease-in-out';
-    }, 100);
-}
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024 && navDrawer?.classList.contains('active')) {
+                setMenuOpen(false);
+            }
+        });
 
-// Update German Learning Progress
-function updateSpanishProgress() {
-    const currentLevel = 'B1';
-    const targetLevel = 'C1';
-    const progress = 40; // 40% towards C1 from B1
-    
-    const levelCircle = document.querySelector('.level-circle');
-    if (levelCircle) {
-        levelCircle.style.background = `conic-gradient(
-            var(--primary-color) 0% ${progress}%,
-            var(--background-light) ${progress}% 100%
-        )`;
+        // Initial hash support or default to home
+        const initialHash = window.location.hash.replace('#', '');
+        if (initialHash && document.getElementById(initialHash)) {
+            showSection(initialHash);
+        } else {
+            showSection('home');
+        }
     }
-    
-    // Update level info
-    const levelInfo = document.querySelector('.level-info');
-    if (levelInfo) {
-        levelInfo.innerHTML = `
-            <h3>Current Level: ${currentLevel}</h3>
-            <p>Goal: ${targetLevel} by June 2027</p>
-            <div class="progress-container mt-2">
-                <div class="progress-bar" style="width: ${progress}%"></div>
+
+    // =========================================================================
+    // Home Command Center Sync
+    // =========================================================================
+    function syncHomeCards() {
+        const totals = computeIBTotals(ibState);
+        const homeIbScore = document.getElementById('home-ib-score');
+        const homeIbBreakdown = document.getElementById('home-ib-breakdown');
+        if (homeIbScore) {
+            homeIbScore.textContent = `${totals.totalPoints} / 45`;
+        }
+        if (homeIbBreakdown) {
+            homeIbBreakdown.textContent = `Subjects ${totals.subjectsTotal}/42 + Core ${totals.corePoints}/3`;
+        }
+
+        const activeTopik = TOPIK_LEVELS.find(t => t.level === koreanLevel) || TOPIK_LEVELS[0];
+        const homeKoreanLevel = document.getElementById('home-korean-level');
+        const homeKoreanSub = document.getElementById('home-korean-sub');
+        if (homeKoreanLevel) {
+            homeKoreanLevel.textContent = `${activeTopik.tier} Lv ${activeTopik.level}`;
+        }
+        if (homeKoreanSub) {
+            homeKoreanSub.textContent = `Target: TOPIK II Lv 4+ · ${activeTopik.title}`;
+        }
+
+        const homeVenturesMetric = document.getElementById('home-ventures-metric');
+        const homeVenturesSub = document.getElementById('home-ventures-sub');
+        if (homeVenturesMetric) {
+            homeVenturesMetric.textContent = `${OPPORTUNITIES.length} Tracks`;
+        }
+        if (homeVenturesSub) {
+            homeVenturesSub.textContent = `Balance: ${formatEuro(bankBalance)} · 1 Active Outreach`;
+        }
+    }
+
+    // =========================================================================
+    // IB Tracker Rendering & Updates
+    // =========================================================================
+    function renderIBTracker() {
+        const container = document.getElementById('ib-container');
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="ib-scoreboard glass-panel">
+                <div class="ib-scoreboard-top">
+                    <div class="ib-total-block">
+                        <div class="ib-total-score">
+                            <span id="ib-total-points">0</span><span class="max-score"> / 45</span>
+                        </div>
+                        <span class="ib-breakdown-pill" id="ib-points-breakdown">Subjects: 0/42 + Core: 0/3</span>
+                        <span class="ib-diploma-status ok" id="ib-diploma-status"></span>
+                    </div>
+                    <button type="button" class="btn-ghost" id="ib-reset-btn">
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                        <span>Reset Defaults</span>
+                    </button>
+                </div>
+
+                <div class="ib-meter-grid" id="ib-meter-grid" aria-label="45-point IB Diploma meter">
+                    ${Array.from({ length: 45 }, (_, idx) => `<div class="ib-meter-segment" data-seg="${idx + 1}"></div>`).join('')}
+                </div>
+                <div class="ib-meter-legend">
+                    <span>0 pts</span>
+                    <span>Subjects (max 42) + TOK/EE Core (max 3) · CAS = Requirement only (0 bonus pts)</span>
+                    <span>45 pts</span>
+                </div>
+            </div>
+
+            <div class="subjects-grid" id="ib-subjects-grid">
+                ${IB_SUBJECT_CONFIG.map(sub => {
+                    const saved = ibState.subjects[sub.id];
+                    const examPctLabel = Math.round(sub.examWeight * 100);
+                    const iaPctLabel = Math.round(sub.iaWeight * 100);
+                    const levelClass = sub.level.toLowerCase();
+
+                    return `
+                        <article class="subject-card glass-panel" data-subject-id="${sub.id}">
+                            <div class="subject-header">
+                                <div>
+                                    <div class="subject-name-row">
+                                        <h3>${sub.name}</h3>
+                                        <span class="level-tag ${levelClass}">${sub.level}</span>
+                                    </div>
+                                    <div class="subject-weights">${sub.examLabel} ${examPctLabel}% + ${sub.iaLabel} ${iaPctLabel}% (0–${sub.iaMax})</div>
+                                </div>
+                                <div class="grade-badge" id="badge-${sub.id}">
+                                    <span class="grade-badge-num" id="grade-${sub.id}">-/7</span>
+                                    <span class="grade-badge-pct" id="pct-${sub.id}">--%</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <label class="slider-label" for="exam-num-${sub.id}">${sub.examLabel} (%)</label>
+                                    <span class="slider-meta" id="exam-contrib-${sub.id}">+0.0%</span>
+                                </div>
+                                <div class="slider-control-row">
+                                    <input type="range" class="range-input" id="exam-range-${sub.id}" min="0" max="100" step="1" value="${saved.exam}" aria-label="${sub.name} exam percentage">
+                                    <input type="number" class="num-input" id="exam-num-${sub.id}" min="0" max="100" step="1" value="${saved.exam}">
+                                </div>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-label-row">
+                                    <label class="slider-label" for="ia-num-${sub.id}">${sub.iaLabel} (0–${sub.iaMax})</label>
+                                    <span class="slider-meta" id="ia-contrib-${sub.id}">0.0% · +0.0%</span>
+                                </div>
+                                <div class="slider-control-row">
+                                    <input type="range" class="range-input" id="ia-range-${sub.id}" min="0" max="${sub.iaMax}" step="0.5" value="${saved.ia}" aria-label="${sub.name} IA raw score">
+                                    <input type="number" class="num-input" id="ia-num-${sub.id}" min="0" max="${sub.iaMax}" step="0.5" value="${saved.ia}">
+                                </div>
+                            </div>
+
+                            <div class="subject-formula" id="formula-${sub.id}"></div>
+                        </article>
+                    `;
+                }).join('')}
+            </div>
+
+            <div class="core-panel glass-panel">
+                <div class="core-panel-header">
+                    <div>
+                        <h2>Core Requirements (TOK + EE + CAS)</h2>
+                        <p class="core-note">Official IB TOK × EE Matrix (0–3 points). CAS is mandatory for the Diploma and awards 0 bonus points.</p>
+                    </div>
+                    <span class="ib-breakdown-pill mono" id="core-points-badge">Core: 0 / 3</span>
+                </div>
+
+                <div class="core-controls-grid">
+                    <div class="core-control-card">
+                        <label for="tok-grade-select">Theory of Knowledge (TOK)</label>
+                        <select id="tok-grade-select" class="core-select">
+                            ${['A', 'B', 'C', 'D', 'E'].map(g => `<option value="${g}" ${ibState.tok === g ? 'selected' : ''}>Grade ${g}</option>`).join('')}
+                        </select>
+                        <span class="core-note">A (Excellent) → E (Elementary / Failing)</span>
+                    </div>
+
+                    <div class="core-control-card">
+                        <label for="ee-grade-select">Extended Essay (EE)</label>
+                        <select id="ee-grade-select" class="core-select">
+                            ${['A', 'B', 'C', 'D', 'E'].map(g => `<option value="${g}" ${ibState.ee === g ? 'selected' : ''}>Grade ${g}</option>`).join('')}
+                        </select>
+                        <span class="core-note">A (Excellent) → E (Elementary / Failing)</span>
+                    </div>
+
+                    <div class="core-control-card">
+                        <label>CAS (Creativity, Activity, Service)</label>
+                        <button type="button" id="cas-toggle-btn" class="cas-toggle-btn ${ibState.casPassed ? '' : 'fail'}">
+                            <span id="cas-toggle-text">${ibState.casPassed ? 'PASS — Completed' : 'FAIL — Incomplete'}</span>
+                            <i class="fas ${ibState.casPassed ? 'fa-check-circle' : 'fa-exclamation-circle'}" aria-hidden="true"></i>
+                        </button>
+                        <span class="core-note">Diploma requirement — 0 bonus points (Max 42 + 3 = 45)</span>
+                    </div>
+                </div>
+
+                <div class="core-warning hidden" id="core-warning" role="alert">
+                    <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                    <span id="core-warning-text"></span>
+                </div>
+
+                <p class="thresholds-note">
+                    IB Grade Thresholds: ≥80% → 7 · ≥68% → 6 · ≥56% → 5 · ≥44% → 4 · ≥32% → 3 · ≥20% → 2 · &lt;20% → 1
+                </p>
             </div>
         `;
+
+        // Bind subject sliders & number inputs
+        IB_SUBJECT_CONFIG.forEach(sub => {
+            const examRange = document.getElementById(`exam-range-${sub.id}`);
+            const examNum = document.getElementById(`exam-num-${sub.id}`);
+            const iaRange = document.getElementById(`ia-range-${sub.id}`);
+            const iaNum = document.getElementById(`ia-num-${sub.id}`);
+
+            const updateExam = (val) => {
+                const clamped = clampNumber(val, 0, 100, ibState.subjects[sub.id].exam);
+                ibState.subjects[sub.id].exam = clamped;
+                examRange.value = clamped;
+                examNum.value = clamped;
+                saveIBState(ibState);
+                updateIBDisplay();
+            };
+
+            const updateIa = (val) => {
+                const clamped = clampNumber(val, 0, sub.iaMax, ibState.subjects[sub.id].ia);
+                ibState.subjects[sub.id].ia = clamped;
+                iaRange.value = clamped;
+                iaNum.value = clamped;
+                saveIBState(ibState);
+                updateIBDisplay();
+            };
+
+            examRange.addEventListener('input', () => updateExam(examRange.value));
+            examNum.addEventListener('change', () => updateExam(examNum.value));
+            iaRange.addEventListener('input', () => updateIa(iaRange.value));
+            iaNum.addEventListener('change', () => updateIa(iaNum.value));
+        });
+
+        // Bind TOK, EE, CAS, Reset
+        const tokSelect = document.getElementById('tok-grade-select');
+        const eeSelect = document.getElementById('ee-grade-select');
+        const casBtn = document.getElementById('cas-toggle-btn');
+        const resetBtn = document.getElementById('ib-reset-btn');
+
+        tokSelect.addEventListener('change', () => {
+            ibState.tok = tokSelect.value;
+            saveIBState(ibState);
+            updateIBDisplay();
+        });
+
+        eeSelect.addEventListener('change', () => {
+            ibState.ee = eeSelect.value;
+            saveIBState(ibState);
+            updateIBDisplay();
+        });
+
+        casBtn.addEventListener('click', () => {
+            ibState.casPassed = !ibState.casPassed;
+            saveIBState(ibState);
+            updateIBDisplay();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            ibState = createDefaultIBState();
+            saveIBState(ibState);
+            renderIBTracker();
+        });
+
+        updateIBDisplay();
     }
-}
 
-// Update Money Display
-function updateMoneyDisplay() {
-    const amountElement = document.querySelector('.amount');
-    if (!amountElement) return;
-    
-    // In a real app, this would come from a database or API
-    const currentAmount = 'N/A'; // Replace with actual amount
-    amountElement.textContent = currentAmount;
-}
+    function updateIBDisplay() {
+        const totals = computeIBTotals(ibState);
 
-// Handle window resize
-window.addEventListener('resize', () => {
-    // Update any responsive elements here
-});
+        // Update top scoreboard
+        const totalEl = document.getElementById('ib-total-points');
+        const breakdownEl = document.getElementById('ib-points-breakdown');
+        const statusEl = document.getElementById('ib-diploma-status');
+        const coreBadgeEl = document.getElementById('core-points-badge');
+
+        if (totalEl) totalEl.textContent = totals.totalPoints;
+        if (breakdownEl) {
+            breakdownEl.textContent = `Subjects: ${totals.subjectsTotal}/42 + Core: ${totals.corePoints}/3`;
+        }
+        if (coreBadgeEl) {
+            coreBadgeEl.textContent = `Core: ${totals.corePoints} / 3`;
+        }
+
+        // Update 45-segment meter
+        document.querySelectorAll('#ib-meter-grid .ib-meter-segment').forEach((seg, index) => {
+            const segNum = index + 1;
+            const isEarned = segNum <= totals.totalPoints;
+            const isCoreSeg = isEarned && segNum > totals.subjectsTotal;
+            seg.classList.toggle('earned', isEarned);
+            seg.classList.toggle('core-seg', isCoreSeg);
+        });
+
+        // Update each subject card
+        IB_SUBJECT_CONFIG.forEach(sub => {
+            const res = totals.subjectResults[sub.id];
+            const gradeEl = document.getElementById(`grade-${sub.id}`);
+            const pctEl = document.getElementById(`pct-${sub.id}`);
+            const badgeEl = document.getElementById(`badge-${sub.id}`);
+            const examContribEl = document.getElementById(`exam-contrib-${sub.id}`);
+            const iaContribEl = document.getElementById(`ia-contrib-${sub.id}`);
+            const formulaEl = document.getElementById(`formula-${sub.id}`);
+
+            if (gradeEl) gradeEl.textContent = `${res.grade}/7`;
+            if (pctEl) pctEl.textContent = `${res.weightedPct.toFixed(1)}%`;
+            if (badgeEl) {
+                badgeEl.classList.remove('mid', 'low');
+                if (res.grade <= 3) badgeEl.classList.add('low');
+                else if (res.grade <= 5) badgeEl.classList.add('mid');
+            }
+            if (examContribEl) {
+                examContribEl.textContent = `Weight +${res.examContribution.toFixed(1)}%`;
+            }
+            if (iaContribEl) {
+                iaContribEl.textContent = `${res.iaPct.toFixed(1)}% · Weight +${res.iaContribution.toFixed(1)}%`;
+            }
+            if (formulaEl) {
+                formulaEl.innerHTML = `
+                    <span>Exam ${res.examContribution.toFixed(1)}% + IA/IO ${res.iaContribution.toFixed(1)}%</span>
+                    <strong>${res.weightedPct.toFixed(1)}% → Grade ${res.grade}/7</strong>
+                `;
+            }
+        });
+
+        // Update CAS button & Failing condition warnings
+        const casBtn = document.getElementById('cas-toggle-btn');
+        const casText = document.getElementById('cas-toggle-text');
+        if (casBtn && casText) {
+            casBtn.classList.toggle('fail', !totals.casPassed);
+            casText.textContent = totals.casPassed ? 'PASS — Completed' : 'FAIL — Incomplete';
+            const icon = casBtn.querySelector('i');
+            if (icon) {
+                icon.className = `fas ${totals.casPassed ? 'fa-check-circle' : 'fa-exclamation-circle'}`;
+            }
+        }
+
+        const warnings = [];
+        if (totals.hasCoreFailGrade) {
+            warnings.push('Failing Condition: Grade E in TOK or Extended Essay prevents IB Diploma award regardless of total points.');
+        }
+        if (!totals.casPassed) {
+            warnings.push('CAS Requirement Incomplete: CAS must be marked PASS to receive the IB Diploma (0 bonus points).');
+        }
+        if (totals.totalPoints < 24) {
+            warnings.push('Minimum 24 total points required for IB Diploma.');
+        }
+
+        const coreWarningEl = document.getElementById('core-warning');
+        const coreWarningTextEl = document.getElementById('core-warning-text');
+        if (coreWarningEl && coreWarningTextEl) {
+            if (warnings.length > 0) {
+                coreWarningEl.classList.remove('hidden');
+                coreWarningTextEl.textContent = warnings.join(' ');
+            } else {
+                coreWarningEl.classList.add('hidden');
+            }
+        }
+
+        if (statusEl) {
+            if (totals.hasCoreFailGrade || !totals.casPassed || totals.totalPoints < 24) {
+                statusEl.className = 'ib-diploma-status warn';
+                statusEl.innerHTML = '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Diploma Condition Alert</span>';
+            } else {
+                statusEl.className = 'ib-diploma-status ok';
+                statusEl.innerHTML = '<i class="fas fa-shield-check" aria-hidden="true"></i><span>Diploma Eligible</span>';
+            }
+        }
+
+        syncHomeCards();
+    }
+
+    // =========================================================================
+    // Korean for Korea University Section
+    // =========================================================================
+    function renderKoreanSection() {
+        const container = document.getElementById('korean-container');
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="korean-hero-grid">
+                <div class="topik-selector-panel glass-panel">
+                    <div class="topik-ring-layout">
+                        <div class="level-circle" id="korean-level-circle">
+                            <div class="level-circle-inner">
+                                <span class="lv-code" id="korean-ring-code">Lv ${koreanLevel}</span>
+                                <span class="lv-tier" id="korean-ring-tier">TOPIK I</span>
+                            </div>
+                        </div>
+                        <div class="topik-active-info" id="korean-active-info"></div>
+                    </div>
+
+                    <span class="topik-buttons-label">Select Current TOPIK Level (Saved Automatically)</span>
+                    <div class="topik-btn-row" id="topik-btn-row">
+                        ${TOPIK_LEVELS.map(item => `
+                            <button type="button" class="topik-btn ${item.level === 4 ? 'target' : ''} ${item.level === koreanLevel ? 'active' : ''}" data-topik-level="${item.level}">
+                                <strong>Lv ${item.level}</strong>
+                                <span>${item.level === 4 ? 'Target' : item.tier}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="ku-track-panel glass-panel">
+                    <span class="section-kicker">고려대학교 (Korea University)</span>
+                    <h2>Korea University Admission Track</h2>
+                    <p>
+                        Building Korean fluency before arriving in Seoul gives a direct edge for Korean-track admissions, scholarship competitiveness, and independent daily life around Anam campus.
+                    </p>
+                    <ul class="ku-checklist">
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Target Benchmark:</strong> TOPIK II Level 4+ for Korean-track eligibility &amp; scholarship boost.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Progression Path:</strong> Hangul &amp; batchim accuracy → TOPIK I core → TOPIK II Reading &amp; 쓰기 Writing.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>University Advantage:</strong> Easier networking, part-time opportunities, and seminar comprehension in Seoul.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="subsection-title">TOPIK Level Roadmap (Lv 1 – Lv 6)</h2>
+            <div class="topik-roadmap-grid" id="topik-roadmap-grid">
+                ${TOPIK_LEVELS.map(item => `
+                    <article class="topik-level-card ${item.level === koreanLevel ? 'active' : ''} ${item.level === 4 ? 'target-card' : ''}" data-roadmap-level="${item.level}">
+                        <div class="topik-card-top">
+                            <h3>TOPIK Lv ${item.level}</h3>
+                            <span class="topik-tier-badge ${item.level === 4 ? 'target' : ''}">${item.level === 4 ? 'KU Target · TOPIK II' : item.tier}</span>
+                        </div>
+                        <p><strong>${item.title}:</strong> ${item.description}</p>
+                    </article>
+                `).join('')}
+            </div>
+
+            <h2 class="subsection-title">6 Korean Study Methods</h2>
+            <div class="methods-grid">
+                ${KOREAN_METHODS.map(m => `
+                    <article class="method-card glass-panel">
+                        <h3><i class="fas ${m.icon}" aria-hidden="true"></i> ${m.title}</h3>
+                        <p>${m.description}</p>
+                    </article>
+                `).join('')}
+            </div>
+        `;
+
+        container.querySelectorAll('[data-topik-level]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lv = parseInt(btn.getAttribute('data-topik-level'), 10);
+                if (lv >= 1 && lv <= 6) {
+                    koreanLevel = lv;
+                    saveKoreanLevel(koreanLevel);
+                    updateKoreanDisplay();
+                }
+            });
+        });
+
+        updateKoreanDisplay();
+    }
+
+    function updateKoreanDisplay() {
+        const active = TOPIK_LEVELS.find(t => t.level === koreanLevel) || TOPIK_LEVELS[0];
+        const progressPct = Math.round((active.level / 6) * 100);
+
+        const circleEl = document.getElementById('korean-level-circle');
+        const ringCodeEl = document.getElementById('korean-ring-code');
+        const ringTierEl = document.getElementById('korean-ring-tier');
+        const infoEl = document.getElementById('korean-active-info');
+
+        if (circleEl) {
+            circleEl.style.background = `conic-gradient(var(--accent-cyan) 0% ${progressPct}%, rgba(148, 163, 184, 0.14) ${progressPct}% 100%)`;
+        }
+        if (ringCodeEl) ringCodeEl.textContent = `Lv ${active.level}`;
+        if (ringTierEl) ringTierEl.textContent = active.tier;
+
+        if (infoEl) {
+            const gapText = active.level < 4
+                ? `${4 - active.level} level${4 - active.level > 1 ? 's' : ''} to KU Target (Lv 4)`
+                : 'KU Target Reached (Lv 4+)';
+            infoEl.innerHTML = `
+                <h2>${active.tier} — Level ${active.level}</h2>
+                <p>${active.title} · <span class="mono">${gapText}</span></p>
+                <p>${active.description}</p>
+            `;
+        }
+
+        document.querySelectorAll('[data-topik-level]').forEach(btn => {
+            const lv = parseInt(btn.getAttribute('data-topik-level'), 10);
+            btn.classList.toggle('active', lv === koreanLevel);
+        });
+
+        document.querySelectorAll('[data-roadmap-level]').forEach(card => {
+            const lv = parseInt(card.getAttribute('data-roadmap-level'), 10);
+            card.classList.toggle('active', lv === koreanLevel);
+        });
+
+        syncHomeCards();
+    }
+
+    // =========================================================================
+    // Opportunities & Ventures (#bank)
+    // =========================================================================
+    function renderBankSection() {
+        const container = document.getElementById('bank-container');
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="bank-tracker-panel glass-panel">
+                <div class="balance-display">
+                    <div class="money-circle" id="bank-money-circle">${formatEuro(bankBalance)}</div>
+                    <div class="balance-info">
+                        <h2>Venture Earnings Tracker</h2>
+                        <p>Interactive € balance persisted locally across sessions.</p>
+                    </div>
+                </div>
+
+                <div class="balance-controls">
+                    <div class="quick-add-row">
+                        <button type="button" class="quick-btn" data-add-amount="25">+€25</button>
+                        <button type="button" class="quick-btn" data-add-amount="50">+€50</button>
+                        <button type="button" class="quick-btn" data-add-amount="100">+€100</button>
+                        <button type="button" class="quick-btn" data-add-amount="250">+€250</button>
+                    </div>
+                    <div class="custom-balance-row">
+                        <input type="number" id="custom-euro-input" class="custom-balance-input" placeholder="Amount (€)" step="1" aria-label="Custom euro amount">
+                        <button type="button" class="btn-ghost" id="btn-add-custom">Add</button>
+                        <button type="button" class="btn-ghost" id="btn-set-custom">Set</button>
+                        <button type="button" class="btn-ghost" id="btn-reset-balance">Reset €0</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opportunities-grid">
+                ${OPPORTUNITIES.map(opp => `
+                    <article class="opportunity-card glass-panel">
+                        <div class="opp-header">
+                            <h3>${opp.title}</h3>
+                            <span class="status-pill ${opp.statusClass}">${opp.status}</span>
+                        </div>
+                        <p>${opp.description}</p>
+                        <div class="opp-tags">
+                            ${opp.tags.map(tag => `<span class="opp-tag">${tag}</span>`).join('')}
+                        </div>
+                    </article>
+                `).join('')}
+            </div>
+        `;
+
+        function updateBalance(newBalance) {
+            bankBalance = Math.max(0, Math.round(newBalance * 100) / 100);
+            saveBalance(bankBalance);
+            const circle = document.getElementById('bank-money-circle');
+            if (circle) {
+                circle.textContent = formatEuro(bankBalance);
+                circle.classList.remove('pulse');
+                void circle.offsetWidth;
+                circle.classList.add('pulse');
+            }
+            syncHomeCards();
+        }
+
+        container.querySelectorAll('[data-add-amount]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const delta = parseFloat(btn.getAttribute('data-add-amount'));
+                if (Number.isFinite(delta)) updateBalance(bankBalance + delta);
+            });
+        });
+
+        const customInput = document.getElementById('custom-euro-input');
+        document.getElementById('btn-add-custom')?.addEventListener('click', () => {
+            const val = parseFloat(customInput.value);
+            if (Number.isFinite(val)) {
+                updateBalance(bankBalance + val);
+                customInput.value = '';
+            }
+        });
+
+        document.getElementById('btn-set-custom')?.addEventListener('click', () => {
+            const val = parseFloat(customInput.value);
+            if (Number.isFinite(val) && val >= 0) {
+                updateBalance(val);
+                customInput.value = '';
+            }
+        });
+
+        document.getElementById('btn-reset-balance')?.addEventListener('click', () => {
+            updateBalance(0);
+            if (customInput) customInput.value = '';
+        });
+
+        syncHomeCards();
+    }
+
+    // =========================================================================
+    // Boot
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        initNavigation();
+        renderIBTracker();
+        renderKoreanSection();
+        renderBankSection();
+        syncHomeCards();
+    });
+})();
